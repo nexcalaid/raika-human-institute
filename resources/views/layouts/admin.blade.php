@@ -14,6 +14,7 @@
 
     <div class="flex-1 flex flex-col min-w-0">
       @yield('topbar')
+      @include('components.flash-messages')
       @yield('content')
     </div>
   </div>

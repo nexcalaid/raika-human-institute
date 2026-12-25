@@ -20,6 +20,7 @@ Route::get('/akademi', [PublicController::class, 'akademi'])->name('akademi');
 Route::get('/detail-kelas/{slug?}', [PublicController::class, 'detailKelas'])->name('detail.kelas');
 Route::get('/berita', [PublicController::class, 'berita'])->name('berita');
 Route::get('/detail-berita/{slug?}', [PublicController::class, 'detailBerita'])->name('detail.berita');
+Route::post('/berita/{article}/komentar', [PublicController::class, 'storeArticleComment'])->middleware('auth')->name('berita.comment');
 Route::get('/tentang-kami', [PublicController::class, 'tentangKami'])->name('tentang.kami');
 
 // Community Public & Authenticated Routes
@@ -50,6 +51,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard-member', [MemberDashboardController::class, 'index'])->name('dashboard.member');
     Route::get('/profil-member', [MemberDashboardController::class, 'profil'])->name('profil.member');
     Route::put('/profil-member', [MemberDashboardController::class, 'updateProfil'])->name('profil.member.update');
+    Route::put('/profil-member/password', [MemberDashboardController::class, 'updatePassword'])->name('profil.member.password');
     Route::get('/pesan-member', [MemberDashboardController::class, 'pesanNotifikasi'])->name('pesan.member');
     Route::post('/pesan-member', [MemberDashboardController::class, 'sendMessage'])->name('pesan.member.send');
     Route::post('/notifikasi/baca-semua', [MemberDashboardController::class, 'markNotificationsRead'])->name('notifikasi.read');

@@ -6,7 +6,7 @@
 <div class="min-h-screen flex flex-col justify-center items-center p-4 sm:p-6">
     <main class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-md p-8 shadow-sm flex flex-col gap-6">
       <div class="flex flex-col gap-1.5">
-        <a href="{{ url('/login') }}" class="inline-flex items-center gap-1 font-label text-label-md text-on-surface-variant hover:text-primary mb-2">
+        <a href="{{ route('login') }}" class="inline-flex items-center gap-1 font-label text-label-md text-on-surface-variant hover:text-primary mb-2">
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
           <span>Kembali ke Masuk</span>
         </a>
@@ -17,7 +17,8 @@
       <div id="reset-msg" hidden class="p-3 rounded border text-body-sm"></div>
 
       <!-- Langkah 1: Form Email -->
-      <form id="request-form" method="POST" action="{{ url('/lupa-password') }}" class="flex flex-col gap-4">
+      @include('components.flash-messages')
+      <form id="request-form" method="POST" action="{{ route('lupa.password.post') }}" class="flex flex-col gap-4">
         @csrf
         <label class="flex flex-col gap-1.5">
           <span class="font-label text-label-md text-on-surface">Email Terdaftar</span>

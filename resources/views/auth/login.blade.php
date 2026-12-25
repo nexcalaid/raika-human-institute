@@ -6,7 +6,7 @@
 <div class="min-h-screen flex flex-col justify-center items-center p-4 sm:p-6">
     <main class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-md p-8 shadow-sm flex flex-col gap-6">
       <div class="flex flex-col items-center text-center gap-2">
-        <a href="{{ url('/') }}" class="flex items-center gap-2.5">
+        <a href="{{ route('beranda') }}" class="flex items-center gap-2.5">
           <svg class="w-9 h-9 text-gold" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M20 4C17.5 11 16 17 20 26C24 17 22.5 11 20 4Z" fill="currentColor"></path>
             <path d="M20 26C13.5 21 9 14.5 9.5 8.5C14 11.5 17.5 17 20 26Z" fill="currentColor" opacity="0.8"></path>
@@ -24,7 +24,8 @@
 
       <div id="login-alert" hidden class="p-3 rounded border text-body-sm"></div>
 
-      <form id="login-form" method="POST" action="{{ url('/login') }}" class="flex flex-col gap-4" novalidate>
+      @include('components.flash-messages')
+      <form id="login-form" method="POST" action="{{ route('login.post', ['redirect' => $redirect ?? request('redirect')]) }}" class="flex flex-col gap-4" novalidate>
         @csrf
         <label class="flex flex-col gap-1.5">
           <span class="font-label text-label-md text-on-surface">Email</span>
@@ -46,7 +47,7 @@
             <input type="checkbox" name="remember" class="rounded border-outline-variant text-primary focus:ring-gold">
             <span class="text-on-surface-variant">Remember Me</span>
           </label>
-          <a href="{{ url('/lupa-password') }}" class="font-label text-label-md text-secondary hover:underline">Lupa Password?</a>
+          <a href="{{ route('lupa.password') }}" class="font-label text-label-md text-secondary hover:underline">Lupa Password?</a>
         </div>
 
         <button id="login-submit" type="submit" class="w-full py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors">
@@ -55,7 +56,7 @@
       </form>
 
       <p class="text-center font-body text-body-sm text-on-surface-variant border-t border-outline-variant pt-4">
-        Belum punya akun? <a href="{{ url('/register') }}" class="font-label text-secondary hover:underline">Daftar Sekarang</a>
+        Belum punya akun? <a href="{{ route('register') }}" class="font-label text-secondary hover:underline">Daftar Sekarang</a>
       </p>
     </main>
   </div>

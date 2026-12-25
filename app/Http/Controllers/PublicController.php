@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreCommentRequest;
 use App\Models\Article;
+use App\Models\ArticleComment;
 use App\Models\CommunityPost;
 use App\Models\Course;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -40,7 +43,14 @@ class PublicController extends Controller
             });
         }
 
-        $courses = $query->latest()->paginate(12)->withQueryString();
+        $sort = $request->query('sort', 'latest');
+        match ($sort) {
+            'price_asc' => $query->orderBy('price', 'asc'),
+            'price_desc' => $query->orderBy('price', 'desc'),
+            default => $query->latest(),
+        };
+
+        $courses = $query->paginate(12)->withQueryString();
 
         return view('public.akademi', compact('courses'));
     }
@@ -65,6 +75,14 @@ class PublicController extends Controller
 
         if ($request->filled('category')) {
             $query->where('category', $request->category);
+        }
+
+        if ($request->filled('q')) {
+            $search = $request->q;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('excerpt', 'like', "%{$search}%");
+            });
         }
 
         $featured = Article::where('status', 'published')->where('is_featured', true)->latest('published_at')->first();
@@ -97,5 +115,17 @@ class PublicController extends Controller
     public function tentangKami(): View
     {
         return view('public.tentang_kami');
+    }
+
+    public function storeArticleComment(StoreCommentRequest $request, Article $article): RedirectResponse
+    {
+        ArticleComment::create([
+            'article_id' => $article->id,
+            'user_id' => $request->user()->id,
+            'parent_id' => $request->parent_id,
+            'body' => $request->body,
+        ]);
+
+        return back()->with('success', 'Komentar Anda berhasil ditambahkan.');
     }
 }

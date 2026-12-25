@@ -13,6 +13,7 @@
     @include('components.navbar-public')
 
     <main class="flex-1">
+      @include('components.flash-messages')
       @yield('content')
     </main>
 

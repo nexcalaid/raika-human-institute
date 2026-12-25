@@ -47,9 +47,30 @@ class MemberDashboardController extends Controller
 
     public function updateProfil(UpdateProfileRequest $request): RedirectResponse
     {
-        $request->user()->update($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('avatar')) {
+            $request->validate(['avatar' => ['image', 'max:2048']]);
+            $data['avatar'] = $request->file('avatar')->store('avatars', 'public');
+        }
+
+        $request->user()->update($data);
 
         return back()->with('success', 'Profil Anda berhasil diperbarui.');
+    }
+
+    public function updatePassword(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $request->user()->update([
+            'password' => \Illuminate\Support\Facades\Hash::make($request->password),
+        ]);
+
+        return back()->with('success', 'Kata sandi Anda berhasil diperbarui.');
     }
 
     public function pesanNotifikasi(Request $request): View
