@@ -1,6 +1,3 @@
-﻿<?php
-// Compatible with PHP & Laravel (rename to .blade.php inside resources/views/)
-?>
 <!DOCTYPE html><html lang="id"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -126,7 +123,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Topbar Pembelajaran (Section G) -->
     <header class="h-16 bg-dark-navy text-on-primary px-4 sm:px-6 flex items-center justify-between gap-4 border-b border-gold/30">
       <div class="flex items-center gap-4">
-        <a href="dashboard_member.php" class="inline-flex items-center gap-1.5 font-label text-label-md text-warm-gold hover:text-off-white">
+        <a href="{{ route('dashboard.member') }}" class="inline-flex items-center gap-1.5 font-label text-label-md text-warm-gold hover:text-off-white">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
           <span>Kelas Saya</span>
         </a>
