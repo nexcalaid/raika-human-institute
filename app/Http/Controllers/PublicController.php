@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Article;
+use App\Models\CommunityPost;
+use App\Models\Course;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class PublicController extends Controller
+{
+    public function beranda(): View
+    {
+        $courses = Course::where('is_active', true)->latest()->take(6)->get();
+        $articles = Article::where('status', 'published')->latest('published_at')->take(3)->get();
+        $posts = CommunityPost::with('user')->withCount('allComments')->latest()->take(3)->get();
+
+        return view('public.beranda', compact('courses', 'articles', 'posts'));
+    }
+
+    public function akademi(Request $request): View
+    {
+        $query = Course::where('is_active', true);
+
+        if ($request->filled('type') && in_array($request->type, ['permanen', 'bulanan'], true)) {
+            $query->where('type', $request->type);
+        }
+
+        if ($request->filled('category') && in_array($request->category, ['kesadaran', 'afirmasi', 'relasi'], true)) {
+            $query->where('category', $request->category);
+        }
+
+        if ($request->filled('q')) {
+            $search = $request->q;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%")
+                    ->orWhere('instructor_name', 'like', "%{$search}%");
+            });
+        }
+
+        $courses = $query->latest()->paginate(12)->withQueryString();
+
+        return view('public.akademi', compact('courses'));
+    }
+
+    public function detailKelas(?string $slug = null): View
+    {
+        $course = $slug
+            ? Course::with('modules')->where('slug', $slug)->where('is_active', true)->firstOrFail()
+            : Course::with('modules')->where('is_active', true)->firstOrFail();
+
+        $relatedCourses = Course::where('is_active', true)
+            ->where('id', '!=', $course->id)
+            ->take(3)
+            ->get();
+
+        return view('public.detail_kelas', compact('course', 'relatedCourses'));
+    }
+
+    public function berita(Request $request): View
+    {
+        $query = Article::with('author')->where('status', 'published');
+
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
+        }
+
+        $featured = Article::where('status', 'published')->where('is_featured', true)->latest('published_at')->first();
+        $articles = $query->latest('published_at')->paginate(9)->withQueryString();
+
+        return view('public.berita', compact('articles', 'featured'));
+    }
+
+    public function detailBerita(?string $slug = null): View
+    {
+        $article = $slug
+            ? Article::with(['author', 'comments.user', 'comments.replies.user'])
+                ->where('slug', $slug)
+                ->where('status', 'published')
+                ->firstOrFail()
+            : Article::with(['author', 'comments.user', 'comments.replies.user'])
+                ->where('status', 'published')
+                ->latest('published_at')
+                ->firstOrFail();
+
+        $relatedArticles = Article::where('status', 'published')
+            ->where('id', '!=', $article->id)
+            ->latest('published_at')
+            ->take(3)
+            ->get();
+
+        return view('public.detail_berita', compact('article', 'relatedArticles'));
+    }
+
+    public function tentangKami(): View
+    {
+        return view('public.tentang_kami');
+    }
+}
