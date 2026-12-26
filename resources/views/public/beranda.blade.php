@@ -216,35 +216,11 @@
         </div>
       </section>
 
-      <!-- 7. PREVIEW KOMUNITAS & 8. PREVIEW BERITA -->
+      <!-- 7. PREVIEW BERITA -->
       <section class="bg-surface-container-low py-section-sm lg:py-section-lg border-b border-outline-variant">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-          <!-- Preview Komunitas -->
-          <div id="komunitas" class="lg:col-span-5 bg-dark-navy text-on-primary rounded-md overflow-hidden border border-gold/30 shadow-sm flex flex-col">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADFqdKSLgDLNEBHMxMDjI4Dx3p0PM8q9gJRQaZew32k5H8nCp7zR2-mBlMxpJJFFDIkF0_HfbY3BSlKD9qYZSGFX07HGWfdj68r3G_PkwsaS5iSOmHGmiU_jbjRONHZprdBcpfVZgZfhAfrAz1S53qsmpCEzN_5E86yT18vGda5hTVpgC461Aq1fSfbMVOI-FLi6wANLvhgGG3b8fvhyzNhjS_sGB6ZJ_p6_gPzRXPHY9xGFXlYTNZb4KZrYc0" alt="Komunitas RAIKA berdiskusi bersama di bukit saat matahari terbit" class="w-full h-56 object-cover">
-            <div class="p-6 flex flex-col gap-3">
-              <span class="font-label text-label-sm text-warm-gold uppercase tracking-wider">Komunitas RAIKA</span>
-              <h2 class="font-headline text-headline-md text-off-white">Belajar dari Pengalaman Nyata</h2>
-              <p class="font-body text-body-md text-cream text-pretty">
-                Ruang aman bagi anggota untuk berdiskusi, mengajukan pertanyaan refleksi, dan saling menguatkan dalam perjalanan hidup.
-              </p>
-              <div class="flex items-center gap-4 text-label-md text-warm-gold tabular-nums py-1">
-                <span>{{ number_format($memberCount, 0, ',', '.') }} Anggota Aktif</span>
-                <span>•</span>
-                <span>{{ $weeklyPostCount }} Diskusi Minggu Ini</span>
-              </div>
-              <div class="pt-2">
-                <a href="{{ route('komunitas') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-gold text-dark-navy font-label text-label-lg hover:bg-warm-gold transition-colors duration-state-change">
-                  <span>Kunjungi Komunitas</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <!-- Preview Berita -->
-          <div id="berita" class="lg:col-span-7 flex flex-col gap-5">
+          <div id="berita" class="flex flex-col gap-6">
             <div class="flex items-end justify-between gap-4">
               <div>
                 <span class="font-label text-label-sm text-secondary uppercase tracking-wider">Berita &amp; Artikel</span>
@@ -253,7 +229,7 @@
               <a href="{{ route('berita') }}" class="font-label text-label-md text-primary hover:text-secondary">Lihat Semua →</a>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               @foreach($articles as $article)
                 <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
                   <div>

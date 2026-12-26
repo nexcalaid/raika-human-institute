@@ -16,11 +16,9 @@ class PublicController extends Controller
     public function beranda(): View
     {
         $courses = Course::where('is_active', true)->latest()->take(3)->get();
-        $articles = Article::where('status', 'published')->latest('published_at')->take(2)->get();
-        $memberCount = \App\Models\User::where('role', 'member')->count();
-        $weeklyPostCount = CommunityPost::where('created_at', '>=', now()->subWeek())->count();
+        $articles = Article::where('status', 'published')->latest('published_at')->take(3)->get();
 
-        return view('public.beranda', compact('courses', 'articles', 'memberCount', 'weeklyPostCount'));
+        return view('public.beranda', compact('courses', 'articles'));
     }
 
     public function akademi(Request $request): View
