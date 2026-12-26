@@ -27,11 +27,11 @@
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
         <span>Profil Saya</span>
       </a>
-      <a href="{{ route('dashboard.member') }}#kelas-saya" class="flex items-center gap-3 px-3 py-2.5 rounded text-cream hover:bg-deep-navy/70 font-label text-label-lg transition-colors">
+      <a href="{{ route('member.courses') }}" @if(request()->routeIs('member.courses')) aria-current="page" @endif class="flex items-center gap-3 px-3 py-2.5 rounded {{ request()->routeIs('member.courses') ? 'bg-deep-navy text-warm-gold border-l-2 border-gold' : 'text-cream hover:bg-deep-navy/70' }} font-label text-label-lg transition-colors">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
         <span>Kelas Saya</span>
       </a>
-      <a href="{{ route('dashboard.member') }}#langganan-saya" class="flex items-center gap-3 px-3 py-2.5 rounded text-cream hover:bg-deep-navy/70 font-label text-label-lg transition-colors">
+      <a href="{{ route('member.subscriptions') }}" @if(request()->routeIs('member.subscriptions')) aria-current="page" @endif class="flex items-center gap-3 px-3 py-2.5 rounded {{ request()->routeIs('member.subscriptions') ? 'bg-deep-navy text-warm-gold border-l-2 border-gold' : 'text-cream hover:bg-deep-navy/70' }} font-label text-label-lg transition-colors">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">autorenew</span>
         <span>Langganan Saya</span>
       </a>

@@ -37,6 +37,38 @@ class MemberDashboardController extends Controller
         ));
     }
 
+    public function courses(Request $request): View
+    {
+        $user = $request->user();
+        $enrollments = $user->enrollments()->with('course')->where('status', 'active')->latest()->get();
+        $ownedCourseIds = $enrollments->pluck('course_id')->toArray();
+
+        $otherCourses = \App\Models\Course::where('is_active', true)
+            ->whereNotIn('id', $ownedCourseIds)
+            ->latest()
+            ->get();
+
+        return view('member.kelas_saya', compact('user', 'enrollments', 'otherCourses'));
+    }
+
+    public function subscriptions(Request $request): View
+    {
+        $user = $request->user();
+        $subscriptions = $user->enrollments()
+            ->with(['course', 'transaction'])
+            ->where('access_type', 'bulanan')
+            ->latest()
+            ->get();
+
+        $transactions = $user->transactions()
+            ->with('course')
+            ->whereHas('course', fn ($q) => $q->where('type', 'bulanan'))
+            ->latest()
+            ->get();
+
+        return view('member.langganan_saya', compact('user', 'subscriptions', 'transactions'));
+    }
+
     public function profil(Request $request): View
     {
         $user = $request->user();

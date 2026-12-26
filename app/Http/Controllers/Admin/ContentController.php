@@ -12,12 +12,23 @@ use Illuminate\View\View;
 
 class ContentController extends Controller
 {
-    public function index(): View
+    public function komunitas(): View
     {
-        $posts = CommunityPost::with('user')->withCount('allComments')->latest()->paginate(10, ['*'], 'posts_page');
-        $articles = Article::with('author')->latest()->paginate(10, ['*'], 'articles_page');
+        $posts = CommunityPost::with('user')->withCount('allComments')->latest()->paginate(15);
 
-        return view('admin.komunitas_berita', compact('posts', 'articles'));
+        return view('admin.komunitas', compact('posts'));
+    }
+
+    public function berita(): View
+    {
+        $articles = Article::with('author')->latest()->paginate(15);
+
+        return view('admin.berita', compact('articles'));
+    }
+
+    public function createArticle(): View
+    {
+        return view('admin.berita_form', ['article' => null]);
     }
 
     public function storeArticle(StoreArticleRequest $request): RedirectResponse
@@ -28,9 +39,37 @@ class ContentController extends Controller
         $data['is_featured'] = $request->boolean('is_featured');
         $data['published_at'] = $data['status'] === 'published' ? now() : null;
 
+        if ($request->hasFile('thumbnail')) {
+            $request->validate(['thumbnail' => ['image', 'max:2048']]);
+            $data['thumbnail'] = $request->file('thumbnail')->store('articles', 'public');
+        }
+
         Article::create($data);
 
-        return back()->with('success', 'Artikel berhasil disimpan.');
+        return redirect()->route('admin.berita')->with('success', 'Berita berhasil disimpan.');
+    }
+
+    public function editArticle(Article $article): View
+    {
+        return view('admin.berita_form', compact('article'));
+    }
+
+    public function updateArticle(StoreArticleRequest $request, Article $article): RedirectResponse
+    {
+        $data = $request->validated();
+        $data['is_featured'] = $request->boolean('is_featured');
+        if ($data['status'] === 'published' && ! $article->published_at) {
+            $data['published_at'] = now();
+        }
+
+        if ($request->hasFile('thumbnail')) {
+            $request->validate(['thumbnail' => ['image', 'max:2048']]);
+            $data['thumbnail'] = $request->file('thumbnail')->store('articles', 'public');
+        }
+
+        $article->update($data);
+
+        return redirect()->route('admin.berita')->with('success', 'Berita berhasil diperbarui.');
     }
 
     public function destroyArticle(Article $article): RedirectResponse
@@ -45,5 +84,12 @@ class ContentController extends Controller
         $post->delete();
 
         return back()->with('success', 'Postingan komunitas berhasil dihapus.');
+    }
+
+    public function toggleAnswered(CommunityPost $post): RedirectResponse
+    {
+        $post->update(['is_answered' => ! $post->is_answered]);
+
+        return back()->with('success', 'Status postingan diperbarui.');
     }
 }

@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CheckoutRequest;
 use App\Models\Course;
+use App\Models\Enrollment;
 use App\Models\Transaction;
 use App\Models\Voucher;
 use App\Services\MidtransService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -15,14 +17,24 @@ use Illuminate\View\View;
 
 class CheckoutController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
         $courseId = $request->query('course_id');
         $course = $courseId
             ? Course::where('is_active', true)->findOrFail($courseId)
             : Course::where('is_active', true)->firstOrFail();
 
-        return view('member.checkout', compact('course'));
+        $existingEnrollment = Enrollment::where('user_id', $request->user()->id)
+            ->where('course_id', $course->id)
+            ->where('status', 'active')
+            ->first();
+
+        if ($existingEnrollment && $course->type === 'permanen') {
+            return redirect()->route('belajar', $course->slug)
+                ->with('success', 'Anda sudah memiliki akses permanen untuk kelas ini.');
+        }
+
+        return view('member.checkout', compact('course', 'existingEnrollment'));
     }
 
     public function validateVoucher(Request $request): JsonResponse
@@ -59,6 +71,18 @@ class CheckoutController extends Controller
     {
         $course = Course::where('is_active', true)->findOrFail($request->course_id);
         $user = $request->user();
+
+        $existingPermanen = Enrollment::where('user_id', $user->id)
+            ->where('course_id', $course->id)
+            ->where('access_type', 'permanen')
+            ->where('status', 'active')
+            ->exists();
+
+        if ($existingPermanen) {
+            return response()->json([
+                'message' => 'Anda sudah memiliki akses permanen untuk kelas ini.',
+            ], 422);
+        }
 
         $transaction = DB::transaction(function () use ($request, $course, $user, $midtrans) {
             $grossAmount = $course->price;

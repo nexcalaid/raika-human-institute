@@ -31,10 +31,51 @@
           <p class="font-body text-body-md text-cream">{{ $activeModule->description }}</p>
         @endif
         @if($activeModule->media_url)
-          <div class="mt-2 p-4 rounded bg-deep-navy border border-gold/20 flex items-center justify-between gap-4">
-            <span class="font-body text-body-sm text-cream truncate">{{ $activeModule->media_url }}</span>
-            <a href="{{ $activeModule->media_url }}" target="_blank" rel="noopener" class="px-4 py-2 rounded bg-gold text-dark-navy font-label text-label-sm shrink-0">Buka Materi</a>
-          </div>
+          @php
+            $url = $activeModule->media_url;
+            $embedUrl = null;
+            if ($activeModule->content_type === 'video') {
+                if (preg_match('/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]+)/', $url, $m)) {
+                    $embedUrl = 'https://www.youtube.com/embed/' . $m[1];
+                }
+            } elseif ($activeModule->content_type === 'pdf') {
+                if (preg_match('/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/', $url, $m)) {
+                    $embedUrl = 'https://drive.google.com/file/d/' . $m[1] . '/preview';
+                } else {
+                    $embedUrl = $url;
+                }
+            } elseif ($activeModule->content_type === 'audio' && preg_match('/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/', $url, $m)) {
+                $embedUrl = 'https://drive.google.com/file/d/' . $m[1] . '/preview';
+            }
+          @endphp
+
+          @if($activeModule->content_type === 'video' && $embedUrl)
+            <div class="mt-2 aspect-video w-full rounded overflow-hidden border border-gold/25 bg-black">
+              <iframe src="{{ $embedUrl }}" class="w-full h-full" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            </div>
+          @elseif($activeModule->content_type === 'pdf' && $embedUrl)
+            <div class="mt-2 w-full h-[520px] rounded overflow-hidden border border-gold/25 bg-white">
+              <iframe src="{{ $embedUrl }}" class="w-full h-full"></iframe>
+            </div>
+          @elseif($activeModule->content_type === 'audio')
+            @if($embedUrl)
+              <div class="mt-2 w-full h-24 rounded overflow-hidden border border-gold/25">
+                <iframe src="{{ $embedUrl }}" class="w-full h-full"></iframe>
+              </div>
+            @else
+              <div class="mt-2 p-4 rounded bg-deep-navy border border-gold/20">
+                <audio controls class="w-full">
+                  <source src="{{ $url }}">
+                  Browser Anda tidak mendukung pemutar audio.
+                </audio>
+              </div>
+            @endif
+          @else
+            <div class="mt-2 p-4 rounded bg-deep-navy border border-gold/20 flex items-center justify-between gap-4">
+              <span class="font-body text-body-sm text-cream truncate">{{ $url }}</span>
+              <a href="{{ $url }}" target="_blank" rel="noopener" class="px-4 py-2 rounded bg-gold text-dark-navy font-label text-label-sm shrink-0">Buka Materi</a>
+            </div>
+          @endif
         @endif
       </div>
 

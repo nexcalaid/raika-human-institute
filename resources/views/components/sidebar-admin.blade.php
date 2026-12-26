@@ -30,23 +30,23 @@
 
       <!-- Akademi + 4 Submenu Resmi -->
       <div class="flex flex-col gap-1">
-        <a href="{{ route('admin.akademi') }}" class="flex items-center gap-3 px-3 py-2.5 rounded {{ request()->routeIs('admin.akademi') ? 'bg-deep-navy text-warm-gold border-l-2 border-gold' : 'text-cream hover:bg-deep-navy/70' }} font-label text-label-lg">
+        <a href="{{ route('admin.akademi.permanen') }}" class="flex items-center gap-3 px-3 py-2.5 rounded {{ request()->routeIs('admin.akademi*') ? 'bg-deep-navy text-warm-gold border-l-2 border-gold' : 'text-cream hover:bg-deep-navy/70' }} font-label text-label-lg">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
           <span>Akademi</span>
         </a>
         <div class="pl-9 flex flex-col gap-1 border-l border-gold/25 ml-5">
-          <a href="{{ route('admin.akademi') }}#permanen" class="py-1.5 font-body text-body-sm text-cream hover:text-warm-gold">Paket Permanen</a>
-          <a href="{{ route('admin.akademi') }}#berlangganan" class="py-1.5 font-body text-body-sm text-cream hover:text-warm-gold">Paket Berlangganan</a>
-          <a href="{{ route('admin.akademi') }}#pembelian" class="py-1.5 font-body text-body-sm text-cream hover:text-warm-gold">Data Pembelian</a>
-          <a href="{{ route('admin.akademi') }}#langganan" class="py-1.5 font-body text-body-sm text-cream hover:text-warm-gold">Data Langganan</a>
+          <a href="{{ route('admin.akademi.permanen') }}" class="py-1.5 font-body text-body-sm {{ request()->routeIs('admin.akademi.permanen') ? 'text-warm-gold font-medium' : 'text-cream hover:text-warm-gold' }}">Paket Permanen</a>
+          <a href="{{ route('admin.akademi.bulanan') }}" class="py-1.5 font-body text-body-sm {{ request()->routeIs('admin.akademi.bulanan') ? 'text-warm-gold font-medium' : 'text-cream hover:text-warm-gold' }}">Paket Berlangganan</a>
+          <a href="{{ route('admin.akademi.pembelian') }}" class="py-1.5 font-body text-body-sm {{ request()->routeIs('admin.akademi.pembelian') ? 'text-warm-gold font-medium' : 'text-cream hover:text-warm-gold' }}">Data Pembelian</a>
+          <a href="{{ route('admin.akademi.langganan') }}" class="py-1.5 font-body text-body-sm {{ request()->routeIs('admin.akademi.langganan') ? 'text-warm-gold font-medium' : 'text-cream hover:text-warm-gold' }}">Data Langganan</a>
         </div>
       </div>
 
-      <a href="{{ route('admin.konten') }}#komunitas" class="flex items-center gap-3 px-3 py-2.5 rounded {{ request()->routeIs('admin.konten') ? 'bg-deep-navy text-warm-gold border-l-2 border-gold' : 'text-cream hover:bg-deep-navy/70' }} font-label text-label-lg transition-colors">
+      <a href="{{ route('admin.komunitas') }}" @if(request()->routeIs('admin.komunitas*')) aria-current="page" @endif class="flex items-center gap-3 px-3 py-2.5 rounded {{ request()->routeIs('admin.komunitas*') ? 'bg-deep-navy text-warm-gold border-l-2 border-gold' : 'text-cream hover:bg-deep-navy/70' }} font-label text-label-lg transition-colors">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
         <span>Komunitas</span>
       </a>
-      <a href="{{ route('admin.konten') }}#berita" class="flex items-center gap-3 px-3 py-2.5 rounded text-cream hover:bg-deep-navy/70 font-label text-label-lg transition-colors">
+      <a href="{{ route('admin.berita') }}" @if(request()->routeIs('admin.berita*')) aria-current="page" @endif class="flex items-center gap-3 px-3 py-2.5 rounded {{ request()->routeIs('admin.berita*') ? 'bg-deep-navy text-warm-gold border-l-2 border-gold' : 'text-cream hover:bg-deep-navy/70' }} font-label text-label-lg transition-colors">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
         <span>Berita</span>
       </a>
@@ -54,7 +54,7 @@
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
         <span>Data User</span>
       </a>
-      <a href="{{ route('admin.users') }}#pesan-anggota" class="flex items-center justify-between px-3 py-2.5 rounded text-cream hover:bg-deep-navy/70 font-label text-label-lg transition-colors">
+      <a href="{{ route('admin.messages.index') }}" @if(request()->routeIs('admin.messages*')) aria-current="page" @endif class="flex items-center justify-between px-3 py-2.5 rounded {{ request()->routeIs('admin.messages*') ? 'bg-deep-navy text-warm-gold border-l-2 border-gold' : 'text-cream hover:bg-deep-navy/70' }} font-label text-label-lg transition-colors">
         <span class="flex items-center gap-3">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
           <span>Pesan Anggota</span>

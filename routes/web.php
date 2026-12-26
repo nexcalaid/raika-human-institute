@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ContentController as AdminContentController;
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\FinanceController as AdminFinanceController;
+use App\Http\Controllers\Admin\MessageController as AdminMessageController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CheckoutController;
@@ -49,6 +50,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 // Member Routes (Authenticated)
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard-member', [MemberDashboardController::class, 'index'])->name('dashboard.member');
+    Route::get('/kelas-saya', [MemberDashboardController::class, 'courses'])->name('member.courses');
+    Route::get('/langganan-saya', [MemberDashboardController::class, 'subscriptions'])->name('member.subscriptions');
     Route::get('/profil-member', [MemberDashboardController::class, 'profil'])->name('profil.member');
     Route::put('/profil-member', [MemberDashboardController::class, 'updateProfil'])->name('profil.member.update');
     Route::put('/profil-member/password', [MemberDashboardController::class, 'updatePassword'])->name('profil.member.password');
@@ -75,16 +78,40 @@ Route::post('/midtrans/callback', [MidtransWebhookController::class, 'handle'])-
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/dashboard-admin', [AdminDashboardController::class, 'index'])->name('dashboard.admin');
     Route::get('/admin/rekap-keuangan', [AdminFinanceController::class, 'index'])->name('admin.rekap.keuangan');
-    Route::get('/admin/akademi', [AdminCourseController::class, 'index'])->name('admin.akademi');
+
+    // Akademi Standalone
+    Route::get('/admin/akademi/paket-permanen', [AdminCourseController::class, 'permanen'])->name('admin.akademi.permanen');
+    Route::get('/admin/akademi/paket-berlangganan', [AdminCourseController::class, 'bulanan'])->name('admin.akademi.bulanan');
+    Route::get('/admin/akademi/data-pembelian', [AdminCourseController::class, 'purchases'])->name('admin.akademi.pembelian');
+    Route::get('/admin/akademi/data-langganan', [AdminCourseController::class, 'subscriptions'])->name('admin.akademi.langganan');
+    Route::get('/admin/akademi/create', [AdminCourseController::class, 'create'])->name('admin.akademi.create');
     Route::post('/admin/akademi', [AdminCourseController::class, 'store'])->name('admin.akademi.store');
+    Route::get('/admin/akademi/{course}/edit', [AdminCourseController::class, 'edit'])->name('admin.akademi.edit');
     Route::put('/admin/akademi/{course}', [AdminCourseController::class, 'update'])->name('admin.akademi.update');
     Route::delete('/admin/akademi/{course}', [AdminCourseController::class, 'destroy'])->name('admin.akademi.destroy');
 
-    Route::get('/admin/konten', [AdminContentController::class, 'index'])->name('admin.konten');
-    Route::post('/admin/konten/artikel', [AdminContentController::class, 'storeArticle'])->name('admin.artikel.store');
-    Route::delete('/admin/konten/artikel/{article}', [AdminContentController::class, 'destroyArticle'])->name('admin.artikel.destroy');
-    Route::delete('/admin/konten/post/{post}', [AdminContentController::class, 'destroyPost'])->name('admin.post.destroy');
+    // Modul Kelas Standalone
+    Route::get('/admin/akademi/{course}/modul', [AdminCourseController::class, 'modules'])->name('admin.akademi.modul');
+    Route::get('/admin/akademi/{course}/modul/create', [AdminCourseController::class, 'createModule'])->name('admin.akademi.modul.create');
+    Route::post('/admin/akademi/{course}/modul', [AdminCourseController::class, 'storeModule'])->name('admin.akademi.modul.store');
+    Route::get('/admin/akademi/{course}/modul/{module}/edit', [AdminCourseController::class, 'editModule'])->name('admin.akademi.modul.edit');
+    Route::put('/admin/akademi/{course}/modul/{module}', [AdminCourseController::class, 'updateModule'])->name('admin.akademi.modul.update');
+    Route::delete('/admin/akademi/{course}/modul/{module}', [AdminCourseController::class, 'destroyModule'])->name('admin.akademi.modul.destroy');
 
+    // Komunitas & Berita Standalone
+    Route::get('/admin/komunitas', [AdminContentController::class, 'komunitas'])->name('admin.komunitas');
+    Route::post('/admin/komunitas/{post}/terjawab', [AdminContentController::class, 'toggleAnswered'])->name('admin.komunitas.answered');
+    Route::delete('/admin/komunitas/{post}', [AdminContentController::class, 'destroyPost'])->name('admin.post.destroy');
+
+    Route::get('/admin/berita', [AdminContentController::class, 'berita'])->name('admin.berita');
+    Route::get('/admin/berita/create', [AdminContentController::class, 'createArticle'])->name('admin.berita.create');
+    Route::post('/admin/berita', [AdminContentController::class, 'storeArticle'])->name('admin.artikel.store');
+    Route::get('/admin/berita/{article}/edit', [AdminContentController::class, 'editArticle'])->name('admin.berita.edit');
+    Route::put('/admin/berita/{article}', [AdminContentController::class, 'updateArticle'])->name('admin.berita.update');
+    Route::delete('/admin/berita/{article}', [AdminContentController::class, 'destroyArticle'])->name('admin.artikel.destroy');
+
+    // Data User & Pesan Anggota Standalone
     Route::get('/admin/users', [AdminUserController::class, 'index'])->name('admin.users');
-    Route::post('/admin/users/balas', [AdminUserController::class, 'replyMessage'])->name('admin.users.reply');
+    Route::get('/admin/pesan', [AdminMessageController::class, 'index'])->name('admin.messages.index');
+    Route::post('/admin/pesan', [AdminMessageController::class, 'store'])->name('admin.messages.store');
 });

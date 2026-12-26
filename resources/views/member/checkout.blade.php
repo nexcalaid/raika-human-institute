@@ -27,34 +27,6 @@
             <p id="voucher-msg" hidden class="font-body text-body-sm text-success"></p>
           </section>
 
-          <!-- Metode Pembayaran -->
-          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-4">
-            <h2 class="font-title text-title-md text-on-surface">Metode Pembayaran</h2>
-            <div class="flex flex-col gap-3">
-              <label class="flex items-center justify-between p-3.5 rounded border border-gold bg-secondary-container/30 cursor-pointer">
-                <span class="flex items-center gap-3">
-                  <input type="radio" name="payment_method" value="VA BCA" checked class="text-primary focus:ring-gold">
-                  <span class="font-label text-label-lg text-on-surface">Virtual Account BCA</span>
-                </span>
-                <span class="font-label text-label-sm text-secondary">Otomatis Terverifikasi</span>
-              </label>
-              <label class="flex items-center justify-between p-3.5 rounded border border-outline-variant hover:bg-surface-container-low cursor-pointer">
-                <span class="flex items-center gap-3">
-                  <input type="radio" name="payment_method" value="QRIS" class="text-primary focus:ring-gold">
-                  <span class="font-label text-label-lg text-on-surface">QRIS (Semua E-Wallet &amp; Bank)</span>
-                </span>
-                <span class="font-label text-label-sm text-on-surface-variant">Instan</span>
-              </label>
-              <label class="flex items-center justify-between p-3.5 rounded border border-outline-variant hover:bg-surface-container-low cursor-pointer">
-                <span class="flex items-center gap-3">
-                  <input type="radio" name="payment_method" value="VA Mandiri" class="text-primary focus:ring-gold">
-                  <span class="font-label text-label-lg text-on-surface">Virtual Account Mandiri</span>
-                </span>
-                <span class="font-label text-label-sm text-on-surface-variant">Otomatis</span>
-              </label>
-            </div>
-          </section>
-
           <!-- Identitas Member -->
           <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
             <h2 class="font-title text-title-md text-on-surface">Identitas Member</h2>
@@ -69,7 +41,13 @@
         <aside class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-5">
           <h2 class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-3">Ringkasan Transaksi</h2>
           <div class="flex items-start gap-3.5">
-            <img id="checkout-img" src="{{ $course->thumbnail ?? 'https://lh3.googleusercontent.com/aida/ALJJyrDtedynbZVFQ5RH-J0ItfxOf-Nu2hXRPGgANLibOgsNhdRmOfbRQflIn6VqD1k9JUzi-xKvt4Q37iddi1Z2I0e2RXOFAAAMbhNuaC346_bo_yy-aLmpuxxWFyOfJBMFGY77JcuJMQtfkbwdQYqpFaTty8D61AvLuyb9i2yAbHsBXwAGPUg8d0tRDl8-nGHgrhUu0VMgoJ9K4vUryzLVYbZNCwKfMObni_tGN37fAcAjMlQNL1gsbktxd04q' }}" alt="{{ $course->title }}" class="w-20 h-16 rounded object-cover shrink-0">
+            @if($course->thumbnail)
+              <img id="checkout-img" src="{{ str_starts_with($course->thumbnail, 'http') ? $course->thumbnail : asset('storage/' . $course->thumbnail) }}" alt="{{ $course->title }}" class="w-20 h-16 rounded object-cover shrink-0">
+            @else
+              <div class="w-20 h-16 rounded bg-deep-navy flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-warm-gold" aria-hidden="true">auto_stories</span>
+              </div>
+            @endif
             <div class="flex flex-col gap-1">
               <span id="checkout-type" class="w-fit px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
                 {{ $course->type === 'permanen' ? 'Paket Permanen' : 'Berlangganan Bulanan' }}

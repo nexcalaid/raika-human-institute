@@ -15,7 +15,7 @@
         </span>
       </div>
       <h1 class="font-display text-display-md-mobile lg:text-display-md text-off-white">{{ $course->title }}</h1>
-      <p class="font-body text-body-lg text-cream max-w-prose">{{ $course->description }}</p>
+      <div class="font-body text-body-md text-on-surface-variant prose max-w-none">{!! $course->description !!}</div>
       <div class="flex flex-wrap items-center gap-6 pt-2 font-body text-body-sm text-cream">
         <span class="flex items-center gap-1.5">
           <span class="material-symbols-outlined text-warm-gold text-title-md" aria-hidden="true">person</span>
@@ -44,9 +44,25 @@
       </div>
 
       @auth
-        <a href="{{ route('checkout', ['course_id' => $course->id]) }}" class="w-full text-center px-6 py-3 rounded bg-gold text-dark-navy font-label text-label-lg hover:bg-warm-gold transition-colors">
-          {{ $course->type === 'permanen' ? 'Beli Kelas Sekarang' : 'Berlangganan Sekarang' }}
-        </a>
+        @php
+          $userEnrollment = \App\Models\Enrollment::where('user_id', auth()->id())
+            ->where('course_id', $course->id)
+            ->where('status', 'active')
+            ->first();
+        @endphp
+        @if($userEnrollment && $course->type === 'permanen')
+          <a href="{{ route('belajar', $course->slug) }}" class="w-full text-center px-6 py-3 rounded bg-success text-on-success font-label text-label-lg hover:opacity-90 transition-opacity">
+            Lanjutkan Belajar
+          </a>
+        @elseif($userEnrollment && $course->type === 'bulanan')
+          <a href="{{ route('checkout', ['course_id' => $course->id]) }}" class="w-full text-center px-6 py-3 rounded bg-gold text-dark-navy font-label text-label-lg hover:bg-warm-gold transition-colors">
+            Perpanjang Langganan
+          </a>
+        @else
+          <a href="{{ route('checkout', ['course_id' => $course->id]) }}" class="w-full text-center px-6 py-3 rounded bg-gold text-dark-navy font-label text-label-lg hover:bg-warm-gold transition-colors">
+            {{ $course->type === 'permanen' ? 'Beli Kelas Sekarang' : 'Berlangganan Sekarang' }}
+          </a>
+        @endif
       @else
         <a href="{{ route('login', ['redirect' => 'checkout']) }}" class="w-full text-center px-6 py-3 rounded bg-gold text-dark-navy font-label text-label-lg hover:bg-warm-gold transition-colors">
           Masuk untuk Membeli Kelas
