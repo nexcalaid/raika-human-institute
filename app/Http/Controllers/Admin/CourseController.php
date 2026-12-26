@@ -10,6 +10,7 @@ use App\Models\Enrollment;
 use App\Models\Transaction;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -65,6 +66,9 @@ class CourseController extends Controller
 
         if ($request->hasFile('thumbnail')) {
             $request->validate(['thumbnail' => ['image', 'max:2048']]);
+            if ($course->thumbnail && ! str_starts_with($course->thumbnail, 'http')) {
+                Storage::disk('public')->delete($course->thumbnail);
+            }
             $data['thumbnail'] = $request->file('thumbnail')->store('courses', 'public');
         }
 
@@ -88,6 +92,9 @@ class CourseController extends Controller
 
         if ($request->hasFile('thumbnail')) {
             $request->validate(['thumbnail' => ['image', 'max:2048']]);
+            if ($course->thumbnail && ! str_starts_with($course->thumbnail, 'http')) {
+                Storage::disk('public')->delete($course->thumbnail);
+            }
             $data['thumbnail'] = $request->file('thumbnail')->store('courses', 'public');
         }
 
@@ -100,6 +107,9 @@ class CourseController extends Controller
 
     public function destroy(Course $course): RedirectResponse
     {
+        if ($course->thumbnail && ! str_starts_with($course->thumbnail, 'http')) {
+            Storage::disk('public')->delete($course->thumbnail);
+        }
         $course->delete();
 
         return back()->with('success', 'Kelas berhasil dihapus.');

@@ -15,11 +15,12 @@ class PublicController extends Controller
 {
     public function beranda(): View
     {
-        $courses = Course::where('is_active', true)->latest()->take(6)->get();
-        $articles = Article::where('status', 'published')->latest('published_at')->take(3)->get();
-        $posts = CommunityPost::with('user')->withCount('allComments')->latest()->take(3)->get();
+        $courses = Course::where('is_active', true)->latest()->take(3)->get();
+        $articles = Article::where('status', 'published')->latest('published_at')->take(2)->get();
+        $memberCount = \App\Models\User::where('role', 'member')->count();
+        $weeklyPostCount = CommunityPost::where('created_at', '>=', now()->subWeek())->count();
 
-        return view('public.beranda', compact('courses', 'articles', 'posts'));
+        return view('public.beranda', compact('courses', 'articles', 'memberCount', 'weeklyPostCount'));
     }
 
     public function akademi(Request $request): View

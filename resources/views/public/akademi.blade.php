@@ -70,7 +70,7 @@
             <div>
               <div class="h-44 bg-deep-navy relative flex items-center justify-center overflow-hidden">
                 @if($course->thumbnail)
-                  <img src="{{ $course->thumbnail }}" alt="{{ $course->title }}" class="w-full h-full object-cover">
+                  <img src="{{ str_starts_with($course->thumbnail, 'http') ? $course->thumbnail : asset('storage/' . $course->thumbnail) }}" alt="{{ $course->title }}" class="w-full h-full object-cover">
                 @else
                   <span class="material-symbols-outlined text-display-lg text-warm-gold/40" aria-hidden="true">auto_stories</span>
                 @endif

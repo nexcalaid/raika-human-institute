@@ -56,6 +56,9 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
       <div>
         <label class="block font-label text-label-md text-on-surface mb-1">Thumbnail Artikel</label>
+        @if($article && $article->thumbnail)
+          <img src="{{ str_starts_with($article->thumbnail, 'http') ? $article->thumbnail : asset('storage/' . $article->thumbnail) }}" alt="{{ $article->title }}" class="w-36 h-24 object-cover rounded border border-outline-variant mb-2">
+        @endif
         <input type="file" name="thumbnail" accept="image/*" class="w-full text-body-sm">
       </div>
       <label class="flex items-center gap-2 pt-5">

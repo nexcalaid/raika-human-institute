@@ -19,11 +19,11 @@
               Platform kelas afirmasi dan pengembangan diri yang dirancang untuk membantu Anda mengenali pola batin, membangun ketenangan pikiran, dan menata langkah kehidupan secara sadar.
             </p>
             <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a href="{{ url('/akademi') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded bg-gold text-dark-navy font-label text-label-lg hover:bg-warm-gold transition-colors duration-state-change">
+              <a href="{{ route('akademi') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded bg-gold text-dark-navy font-label text-label-lg hover:bg-warm-gold transition-colors duration-state-change">
                 <span>Mulai Perjalanan</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </a>
-              <a href="{{ url('/akademi') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded border border-warm-gold/60 bg-deep-navy/80 text-off-white font-label text-label-lg hover:bg-deep-navy transition-colors duration-state-change">
+              <a href="{{ route('akademi') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded border border-warm-gold/60 bg-deep-navy/80 text-off-white font-label text-label-lg hover:bg-deep-navy transition-colors duration-state-change">
                 <span>Jelajahi Akademi</span>
               </a>
             </div>
@@ -181,60 +181,37 @@
               <span class="font-label text-label-sm text-secondary uppercase tracking-wider">Akademi RAIKA</span>
               <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Kelas Pilihan untuk Perjalanan Anda</h2>
             </div>
-            <a href="{{ url('/akademi') }}" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-secondary transition-colors duration-state-change">
+            <a href="{{ route('akademi') }}" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-secondary transition-colors duration-state-change">
               <span>Lihat Semua Kelas</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
             </a>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            <!-- Card 1 -->
-            <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between h-full">
-              <div>
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCb0Bbs8Iwds9yAGIQkEYAbu3kvV4siWljpcZyWMnfkj4_7TPf87RfAJCJ6Ba0LVjbUbUM0Y5cqCcA4RwZWNm7MfXYOtTYGEPZc73-LAdzBa5F-vjIR3H4iaJDr99agXRnHUkbnAGiJpPk6863CIi61BDuRwYwNoqwkXlu3V5GXGVKAhNMU4DDnseACJ42y4WYCcnDitdYkUTjAPLdFCjYv_Waq2shafnYj3frCplUFbz4yk2oKzM_c-g" alt="Jalur hutan berkabut di pagi hari" class="w-full h-48 object-cover">
-                <div class="p-5 flex flex-col gap-2.5">
-                  <span class="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Paket Permanen</span>
-                  <h3 class="font-headline text-headline-sm text-on-surface">Fondasi Kesadaran Diri</h3>
-                  <p class="font-body text-body-sm text-on-surface-variant text-pretty">Memetakan pola pikir, emosi, dan nilai inti kehidupan secara mendalam.</p>
+            @foreach($courses as $course)
+              <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between h-full">
+                <div>
+                  @if($course->thumbnail)
+                    <img src="{{ str_starts_with($course->thumbnail, 'http') ? $course->thumbnail : asset('storage/' . $course->thumbnail) }}" alt="{{ $course->title }}" class="w-full h-48 object-cover">
+                  @else
+                    <div class="w-full h-48 bg-deep-navy flex items-center justify-center">
+                      <span class="material-symbols-outlined text-display-lg text-warm-gold/40" aria-hidden="true">auto_stories</span>
+                    </div>
+                  @endif
+                  <div class="p-5 flex flex-col gap-2.5">
+                    <span class="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full {{ $course->type === 'permanen' ? 'bg-secondary-container text-on-secondary-container' : 'bg-primary-container text-on-primary-container' }} font-label text-label-sm">
+                      {{ $course->type === 'permanen' ? 'Paket Permanen' : 'Berlangganan Bulanan' }}
+                    </span>
+                    <h3 class="font-headline text-headline-sm text-on-surface">{{ $course->title }}</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty">{{ \Illuminate\Support\Str::limit(strip_tags($course->description), 100) }}</p>
+                  </div>
                 </div>
-              </div>
-              <footer class="px-5 pb-5 pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
-                <span class="font-title text-title-md text-primary tabular-nums">Rp 450.000</span>
-                <a href="{{ url('/detail-kelas') }}" class="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">Detail</a>
-              </footer>
-            </article>
-
-            <!-- Card 2 -->
-            <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between h-full">
-              <div>
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtedynbZVFQ5RH-J0ItfxOf-Nu2hXRPGgANLibOgsNhdRmOfbRQflIn6VqD1k9JUzi-xKvt4Q37iddi1Z2I0e2RXOFAAAMbhNuaC346_bo_yy-aLmpuxxWFyOfJBMFGY77JcuJMQtfkbwdQYqpFaTty8D61AvLuyb9i2yAbHsBXwAGPUg8d0tRDl8-nGHgrhUu0VMgoJ9K4vUryzLVYbZNCwKfMObni_tGN37fAcAjMlQNL1gsbktxd04q" alt="Kompas kuningan di atas peta kertas" class="w-full h-48 object-cover">
-                <div class="p-5 flex flex-col gap-2.5">
-                  <span class="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Paket Permanen</span>
-                  <h3 class="font-headline text-headline-sm text-on-surface">Atlas Pemetaan Kehidupan</h3>
-                  <p class="font-body text-body-sm text-on-surface-variant text-pretty">Menyusun arah tujuan hidup, relasi, dan prioritas jangka panjang.</p>
-                </div>
-              </div>
-              <footer class="px-5 pb-5 pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
-                <span class="font-title text-title-md text-primary tabular-nums">Rp 590.000</span>
-                <a href="{{ url('/detail-kelas') }}" class="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">Detail</a>
-              </footer>
-            </article>
-
-            <!-- Card 3 -->
-            <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between h-full">
-              <div>
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYB7z6GHoHs0aavf0NGGq0MoxIxoCEdeb1zide9Ik28HNf-liE926TdsR0uomzx-TOXYMyrko3nSObxXTITe3ip-3mCnMhval-npParu_bGGDr00WEbiaGFbH97hoqp9FUBszgG1Ri1ZzqyZgux6BuK3WJBZa4JgLusjUBPoeIUK9jgtL8AExMc_lrfNgxkhKMAl3i6A29LI2yY6FD6oX9EX3WKdKUMt6-jm6b_I8CmJfkYelJ9ZquYA" alt="Batu sungai seimbang di tepi danau" class="w-full h-48 object-cover">
-                <div class="p-5 flex flex-col gap-2.5">
-                  <span class="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Berlangganan Bulanan</span>
-                  <h3 class="font-headline text-headline-sm text-on-surface">Afirmasi Pagi &amp; Ketenangan</h3>
-                  <p class="font-body text-body-sm text-on-surface-variant text-pretty">Latihan afirmasi audio dan jurnal refleksi harian setiap bulan.</p>
-                </div>
-              </div>
-              <footer class="px-5 pb-5 pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
-                <span class="font-title text-title-md text-primary tabular-nums">Rp 149.000/bln</span>
-                <a href="{{ url('/detail-kelas') }}" class="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">Detail</a>
-              </footer>
-            </article>
+                <footer class="px-5 pb-5 pt-3 border-t border-outline-variant flex items-center justify-between gap-3">
+                  <span class="font-title text-title-md text-primary tabular-nums">{{ $course->formatted_price }}{{ $course->type === 'bulanan' ? '/bln' : '' }}</span>
+                  <a href="{{ route('detail.kelas', $course->slug) }}" class="px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">Detail</a>
+                </footer>
+              </article>
+            @endforeach
           </div>
         </div>
       </section>
@@ -253,12 +230,12 @@
                 Ruang aman bagi anggota untuk berdiskusi, mengajukan pertanyaan refleksi, dan saling menguatkan dalam perjalanan hidup.
               </p>
               <div class="flex items-center gap-4 text-label-md text-warm-gold tabular-nums py-1">
-                <span>1.240 Anggota Aktif</span>
+                <span>{{ number_format($memberCount, 0, ',', '.') }} Anggota Aktif</span>
                 <span>•</span>
-                <span>48 Diskusi Minggu Ini</span>
+                <span>{{ $weeklyPostCount }} Diskusi Minggu Ini</span>
               </div>
               <div class="pt-2">
-                <a href="#komunitas" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-gold text-dark-navy font-label text-label-lg hover:bg-warm-gold transition-colors duration-state-change">
+                <a href="{{ route('komunitas') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-gold text-dark-navy font-label text-label-lg hover:bg-warm-gold transition-colors duration-state-change">
                   <span>Kunjungi Komunitas</span>
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                 </a>
@@ -273,42 +250,34 @@
                 <span class="font-label text-label-sm text-secondary uppercase tracking-wider">Berita &amp; Artikel</span>
                 <h2 class="font-headline text-headline-md text-on-surface mt-1">Terbaru dari RAIKA</h2>
               </div>
+              <a href="{{ route('berita') }}" class="font-label text-label-md text-primary hover:text-secondary">Lihat Semua →</a>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
-              <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
-                <div>
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBoI2DrrAr3RTql1KEYEJXvcCaJ7L8tS_n6Dd1a4xqzLa7TTwRfTYNLYAjdXdbhevWwiA1G3WHrGibjeDEzVqgZq3SvcGfdwUR0IibekzzKYxRbctfYEnDfZjaxzrhY9rMXWM8Gz1AVC2NCcU2hJkPhNB_elk1n4HO-huOCEaoi2SsS2DxJIzLnSBXMyvZnz8BAY7FtcqXdiHCmGQeaCRAwW_KwRmM75thxKJ_XPBSY9WLDEdVwUoR07xA" alt="Jurnal terbuka dan teh hangat di meja kayu" class="w-full h-40 object-cover">
-                  <div class="p-4 flex flex-col gap-2">
-                    <span class="font-label text-label-sm text-secondary tabular-nums">22 Des 2026</span>
-                    <h3 class="font-headline text-headline-sm text-on-surface">Refleksi Akhir Tahun: Menata Peta Kehidupan</h3>
-                    <p class="font-body text-body-sm text-on-surface-variant text-pretty">Panduan praktis mengevaluasi perjalanan batin dengan welas asih sebelum memasuki tahun baru.</p>
+              @foreach($articles as $article)
+                <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+                  <div>
+                    @if($article->thumbnail)
+                      <img src="{{ str_starts_with($article->thumbnail, 'http') ? $article->thumbnail : asset('storage/' . $article->thumbnail) }}" alt="{{ $article->title }}" class="w-full h-40 object-cover">
+                    @else
+                      <div class="w-full h-40 bg-deep-navy flex items-center justify-center">
+                        <span class="material-symbols-outlined text-display-md text-warm-gold/40" aria-hidden="true">article</span>
+                      </div>
+                    @endif
+                    <div class="p-4 flex flex-col gap-2">
+                      <span class="font-label text-label-sm text-secondary tabular-nums">{{ $article->published_at?->format('d M Y') ?? $article->created_at->format('d M Y') }}</span>
+                      <h3 class="font-headline text-headline-sm text-on-surface">{{ $article->title }}</h3>
+                      <p class="font-body text-body-sm text-on-surface-variant text-pretty">{{ \Illuminate\Support\Str::limit($article->excerpt, 110) }}</p>
+                    </div>
                   </div>
-                </div>
-                <div class="px-4 pb-4">
-                  <a href="#berita" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-secondary">
-                    <span>Baca Selengkapnya</span>
-                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-                  </a>
-                </div>
-              </article>
-
-              <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
-                <div>
-                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnQADSbwRW1v1dzoBpVnOCkl_uCFSnpOi1EqZfHeQdNOC-QbkH9NagqxzC0WU3DjMtBKuQ8FNIKh2RmgxtzUuGRMC9-drTdd7Yj_P5JWLC3VEyBoBjXxVFoqqSq3Mylm0bJyQKHwe5fSou9z31tOl5WGJhAgRiiwfruQBVbIIe12Jz4OQ1QbA13Eowm5Vi_Z13SOjYzfoFHZ8zBbz9aDv8zAX55iBTa5IpIA6t9WiTow__eUvMKDisDY8" alt="Danau tenang memantulkan cahaya matahari pagi" class="w-full h-40 object-cover">
-                  <div class="p-4 flex flex-col gap-2">
-                    <span class="font-label text-label-sm text-secondary tabular-nums">18 Des 2026</span>
-                    <h3 class="font-headline text-headline-sm text-on-surface">Mengapa Afirmasi Membutuhkan Kesadaran</h3>
-                    <p class="font-body text-body-sm text-on-surface-variant text-pretty">Memahami perbedaan antara pengulangan kata dan penghayatan makna dalam diri.</p>
+                  <div class="px-4 pb-4">
+                    <a href="{{ route('detail.berita', $article->slug) }}" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-secondary">
+                      <span>Baca Selengkapnya</span>
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                    </a>
                   </div>
-                </div>
-                <div class="px-4 pb-4">
-                  <a href="#berita" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-secondary">
-                    <span>Baca Selengkapnya</span>
-                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-                  </a>
-                </div>
-              </article>
+                </article>
+              @endforeach
             </div>
           </div>
 
@@ -326,7 +295,7 @@
                 Bergabunglah sebagai anggota RAIKA Human Institute untuk mengakses kelas afirmasi, berdiskusi di komunitas, dan memetakan pertumbuhan diri Anda.
               </p>
             </div>
-            <a href="{{ url('/dashboard-member') }}" class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded bg-gold text-dark-navy font-label text-label-lg hover:bg-warm-gold transition-colors duration-state-change">
+            <a href="{{ auth()->check() ? route('dashboard.member') : route('register') }}" class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded bg-gold text-dark-navy font-label text-label-lg hover:bg-warm-gold transition-colors duration-state-change">
               <span>Daftar Sekarang</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
             </a>

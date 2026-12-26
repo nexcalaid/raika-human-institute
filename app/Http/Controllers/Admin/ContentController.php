@@ -7,6 +7,7 @@ use App\Http\Requests\StoreArticleRequest;
 use App\Models\Article;
 use App\Models\CommunityPost;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -41,6 +42,9 @@ class ContentController extends Controller
 
         if ($request->hasFile('thumbnail')) {
             $request->validate(['thumbnail' => ['image', 'max:2048']]);
+            if ($article->thumbnail && ! str_starts_with($article->thumbnail, 'http')) {
+                Storage::disk('public')->delete($article->thumbnail);
+            }
             $data['thumbnail'] = $request->file('thumbnail')->store('articles', 'public');
         }
 
@@ -64,6 +68,9 @@ class ContentController extends Controller
 
         if ($request->hasFile('thumbnail')) {
             $request->validate(['thumbnail' => ['image', 'max:2048']]);
+            if ($article->thumbnail && ! str_starts_with($article->thumbnail, 'http')) {
+                Storage::disk('public')->delete($article->thumbnail);
+            }
             $data['thumbnail'] = $request->file('thumbnail')->store('articles', 'public');
         }
 
@@ -74,6 +81,9 @@ class ContentController extends Controller
 
     public function destroyArticle(Article $article): RedirectResponse
     {
+        if ($article->thumbnail && ! str_starts_with($article->thumbnail, 'http')) {
+            Storage::disk('public')->delete($article->thumbnail);
+        }
         $article->delete();
 
         return back()->with('success', 'Artikel berhasil dihapus.');
