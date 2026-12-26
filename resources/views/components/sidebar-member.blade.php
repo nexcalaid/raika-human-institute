@@ -2,6 +2,9 @@
   $unreadMessages = auth()->check()
     ? \App\Models\Message::where('receiver_id', auth()->id())->where('is_read', false)->count()
     : 0;
+  $unreadNotifications = auth()->check()
+    ? \App\Models\Notification::where('user_id', auth()->id())->where('is_read', false)->count()
+    : 0;
 @endphp
 <!-- SIDEBAR MEMBER -->
 <aside class="w-full lg:w-64 shrink-0 bg-dark-navy text-on-primary flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-gold/25">
@@ -43,13 +46,22 @@
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
         <span>Berita</span>
       </a>
-      <a href="{{ route('pesan.member') }}" @if(request()->routeIs('pesan.member')) aria-current="page" @endif class="flex items-center justify-between px-3 py-2.5 rounded {{ request()->routeIs('pesan.member') ? 'bg-deep-navy text-warm-gold border-l-2 border-gold' : 'text-cream hover:bg-deep-navy/70' }} font-label text-label-lg transition-colors">
+      <a href="{{ route('member.messages') }}" @if(request()->routeIs('member.messages', 'pesan.member')) aria-current="page" @endif class="flex items-center justify-between px-3 py-2.5 rounded {{ request()->routeIs('member.messages', 'pesan.member') ? 'bg-deep-navy text-warm-gold border-l-2 border-gold' : 'text-cream hover:bg-deep-navy/70' }} font-label text-label-lg transition-colors">
         <span class="flex items-center gap-3">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
           <span>Pesan kepada Admin</span>
         </span>
         @if($unreadMessages > 0)
           <span class="px-2 py-0.5 rounded-full bg-gold text-dark-navy font-label text-label-sm tabular-nums">{{ $unreadMessages }}</span>
+        @endif
+      </a>
+      <a href="{{ route('member.notifications') }}" @if(request()->routeIs('member.notifications')) aria-current="page" @endif class="flex items-center justify-between px-3 py-2.5 rounded {{ request()->routeIs('member.notifications') ? 'bg-deep-navy text-warm-gold border-l-2 border-gold' : 'text-cream hover:bg-deep-navy/70' }} font-label text-label-lg transition-colors">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span>Notifikasi</span>
+        </span>
+        @if($unreadNotifications > 0)
+          <span class="px-2 py-0.5 rounded-full bg-gold text-dark-navy font-label text-label-sm tabular-nums">{{ $unreadNotifications }}</span>
         @endif
       </a>
     </nav>

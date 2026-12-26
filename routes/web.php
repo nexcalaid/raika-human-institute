@@ -55,8 +55,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil-member', [MemberDashboardController::class, 'profil'])->name('profil.member');
     Route::put('/profil-member', [MemberDashboardController::class, 'updateProfil'])->name('profil.member.update');
     Route::put('/profil-member/password', [MemberDashboardController::class, 'updatePassword'])->name('profil.member.password');
-    Route::get('/pesan-member', [MemberDashboardController::class, 'pesanNotifikasi'])->name('pesan.member');
+    Route::get('/pesan-member', [MemberDashboardController::class, 'pesanNotifikasi'])->name('member.messages');
     Route::post('/pesan-member', [MemberDashboardController::class, 'sendMessage'])->name('pesan.member.send');
+    Route::get('/notifikasi', [MemberDashboardController::class, 'notifications'])->name('member.notifications');
+    Route::post('/notifikasi/{notification}/baca', [MemberDashboardController::class, 'markNotificationRead'])->name('notifikasi.read.single');
     Route::post('/notifikasi/baca-semua', [MemberDashboardController::class, 'markNotificationsRead'])->name('notifikasi.read');
 
     Route::get('/belajar/{slug?}', [LearningController::class, 'show'])->name('belajar');

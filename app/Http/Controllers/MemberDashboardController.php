@@ -139,6 +139,24 @@ class MemberDashboardController extends Controller
         return back()->with('success', 'Pesan Anda telah dikirim ke Admin.');
     }
 
+    public function notifications(Request $request): View
+    {
+        $notifications = $request->user()->appNotifications()->latest()->paginate(20);
+
+        return view('member.notifikasi', compact('notifications'));
+    }
+
+    public function markNotificationRead(Request $request, Notification $notification): RedirectResponse
+    {
+        if ($notification->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $notification->update(['is_read' => true]);
+
+        return back()->with('success', 'Notifikasi ditandai sudah dibaca.');
+    }
+
     public function markNotificationsRead(Request $request): RedirectResponse
     {
         $request->user()->appNotifications()->where('is_read', false)->update(['is_read' => true]);

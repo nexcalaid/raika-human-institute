@@ -6,7 +6,7 @@
 <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-6 flex items-center justify-between gap-4">
   <h1 class="font-headline text-headline-sm text-on-surface">Dashboard Member</h1>
   <div class="flex items-center gap-4">
-    <a href="{{ route('pesan.member') }}#notifikasi" aria-label="Notifikasi" class="relative w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+    <a href="{{ route('member.notifications') }}#notifikasi" aria-label="Notifikasi" class="relative w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low">
       <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
       @if($notifications->where('is_read', false)->count() > 0)
         <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gold text-dark-navy font-label text-label-sm flex items-center justify-center tabular-nums">{{ $notifications->where('is_read', false)->count() }}</span>

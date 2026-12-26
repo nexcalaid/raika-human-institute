@@ -34,14 +34,22 @@
               <td class="py-2.5 pr-4 tabular-nums">{{ $course->formatted_price }}</td>
               <td class="py-2.5 pr-4 tabular-nums">{{ $course->modules_count }}</td>
               <td class="py-2.5 pr-4">{{ $course->is_active ? 'Aktif' : 'Nonaktif' }}</td>
-              <td class="py-2.5 flex items-center gap-3">
-                <a href="{{ route('admin.akademi.modul', $course) }}" class="text-primary font-label text-label-sm hover:underline">Kelola Modul</a>
-                <a href="{{ route('admin.akademi.edit', $course) }}" class="text-secondary font-label text-label-sm hover:underline">Edit</a>
-                <form method="POST" action="{{ route('admin.akademi.destroy', $course) }}" onsubmit="return confirm('Hapus kelas ini?')">
-                  @csrf
-                  @method('DELETE')
-                  <button type="submit" class="text-error font-label text-label-sm hover:underline">Hapus</button>
-                </form>
+              <td class="py-2.5">
+                <div class="flex items-center gap-1">
+                  <a href="{{ route('admin.akademi.modul', $course) }}" title="Kelola Modul" class="p-2 rounded-lg text-primary hover:bg-surface-container-low transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+                  </a>
+                  <a href="{{ route('admin.akademi.edit', $course) }}" title="Edit" class="p-2 rounded-lg text-secondary hover:bg-surface-container-low transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                  </a>
+                  <form method="POST" action="{{ route('admin.akademi.destroy', $course) }}" onsubmit="return confirm('Hapus kelas ini?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" title="Hapus" class="p-2 rounded-lg text-error hover:bg-error-container/40 transition-colors">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </form>
+                </div>
               </td>
             </tr>
           @empty

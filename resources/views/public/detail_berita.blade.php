@@ -20,8 +20,8 @@
       </div>
     </header>
 
-    <div class="font-body text-body-lg text-on-surface leading-relaxed space-y-4 whitespace-pre-line">
-      {{ $article->body }}
+    <div class="font-body text-body-lg text-on-surface leading-relaxed space-y-4 prose max-w-none [&_p]:mb-4 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_h2]:font-headline [&_h2]:text-headline-sm [&_h2]:mt-6 [&_h2]:mb-2 [&_h3]:font-title [&_h3]:text-title-lg [&_h3]:mt-4 [&_h3]:mb-2 [&_a]:text-secondary [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-gold [&_blockquote]:pl-4 [&_blockquote]:italic">
+      {!! $article->body !!}
     </div>
 
     <!-- Komentar Artikel -->
