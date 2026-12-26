@@ -59,12 +59,17 @@
             </div>
           @elseif($activeModule->content_type === 'audio')
             @if($embedUrl)
-              <div class="mt-2 w-full h-24 rounded overflow-hidden border border-gold/25">
-                <iframe src="{{ $embedUrl }}" class="w-full h-full"></iframe>
+              <div class="mt-2 w-full h-[160px] rounded-md overflow-hidden border border-gold/25 bg-[#1f1f1f]">
+                <iframe src="{{ $embedUrl }}" class="w-full h-full border-0" allow="autoplay"></iframe>
+              </div>
+              <div class="flex justify-end">
+                <a href="{{ $embedUrl }}" target="_blank" rel="noopener" class="font-body text-body-sm text-warm-gold hover:underline">
+                  Buka di tab baru jika audio kurang jelas →
+                </a>
               </div>
             @else
-              <div class="mt-2 p-4 rounded bg-deep-navy border border-gold/20">
-                <audio controls class="w-full">
+              <div class="mt-2 p-4 rounded-md bg-deep-navy border border-gold/25">
+                <audio controls preload="metadata" class="w-full">
                   <source src="{{ $url }}">
                   Browser Anda tidak mendukung pemutar audio.
                 </audio>
