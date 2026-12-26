@@ -5,7 +5,7 @@
 @section('content')
 <!-- 2. HERO SECTION -->
       <section class="relative bg-dark-navy text-on-primary overflow-hidden">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrANMhkgF7LQBjIDF-Gt-Ff3GHGbACBU9MX4UqX_rUHC8EL1uXG4y3Ko1kcWqhouKY-R-YXpZjp_-2KrZtgSlRiYmnMZwIedUSLhfrievQMEYHPzcqdZaK6TnHN7HVhRCN5glF3CGNjlMITOV2kQ8Mgm1VnM27L4b_mdigTxOs3hyy2lG7WWM6Jh_iBFrbig2IsjePl-hoPl2REjlCrg2jqVWOg8SeroINw12868AkBHYA2EEQg2X2GL2brB13z4CgE" alt="Pemandangan pegunungan dan danau berkabut saat matahari terbit" class="absolute inset-0 w-full h-full object-cover object-center opacity-75">
+        <img src="{{ asset('storage/img/hero.jpg') }}" alt="Pemandangan pegunungan dan danau berkabut saat matahari terbit" class="absolute inset-0 w-full h-full object-cover object-center opacity-75">
         <div class="absolute inset-0 bg-gradient-to-r from-dark-navy via-dark-navy/85 to-dark-navy/25"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
           <div class="max-w-2xl flex flex-col gap-5">
@@ -105,7 +105,7 @@
 
       <!-- 5. PERJALANAN PEMBELAJARAN -->
       <section class="relative bg-dark-navy text-on-primary py-section-sm lg:py-section-lg overflow-hidden">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEEeBDEKX3SRKF6StOXN7O7B4lxpc2CEp9uGhp-J6l5VuJXA7a-u6snl3J89b1pTE5GliXGBFR6WBqTID8FcaiHPdSvHcLpAyjCk89JIzMFG_qqnuyaCMNKlSHPb7Uk9eMPl6N8O62VPtc-bn1sJdpiTvQA93ijgkWVTOjAywovfYg4CN7FHWUibJ3YcEEzpRAb7BOyO6JLoKvPvmqJvKBbHQ5WjCgs3Ep2gVmVoH9lWv0kk_wYESSJZ9X5w" alt="Seseorang bermeditasi dengan tenang di puncak gunung saat matahari terbit" class="absolute inset-0 w-full h-full object-cover opacity-35">
+        <img src="{{ asset('storage/img/perjalanan.jpg') }}" alt="Seseorang bermeditasi dengan tenang di puncak gunung saat matahari terbit" class="absolute inset-0 w-full h-full object-cover opacity-35">
         <div class="absolute inset-0 bg-dark-navy/75"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
           <div class="max-w-2xl flex flex-col gap-2">

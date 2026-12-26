@@ -17,7 +17,7 @@
             </p>
           </div>
           <div class="lg:col-span-5">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCe7321RUAm1AYF62T2_FJ_OhZXWVgJVzn1A-nYT0aRnMJnmtnGiOz2Zt-4rU11DSrT8AYLdbf0rg6_gKRikqiouHlw8bnZx2_6SwmpeZkAiwvvm2YX9D7Ane9Aa4w5JjssfFOHC-74WJ9es_qPtbb2RXSS0ygr3JisI67vboa4uxe__tmK7afdSau14Em6Fy_F0L4yT5skyINwb8_9E7UYHLpUIm_euJ58Omng2kZJFA8JYKQ4uDLF" alt="Filosofi pertumbuhan alami RAIKA" class="w-full h-72 object-cover rounded-md border border-outline-variant">
+            <img src="{{ asset('storage/img/about.jpg') }}" alt="Filosofi pertumbuhan alami RAIKA" class="w-full h-72 object-cover rounded-md border border-outline-variant">
           </div>
         </div>
       </section>
